@@ -1,34 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import JobCard from "./JobCard"
 
 function App() {
-  const [count, setCount] = useState(0)
+
+const jobs = [
+  { id: 1, company: "Google", role: "Frontend Developer", status: "Applied" },
+  { id: 2, company: "Amazon", role: "React Developer", status: "Interview" },
+  { id: 3, company: "Microsoft", role: "Full Stack Developer", status: "Rejected" },
+  { id: 4, company: "Infosys", role: "Software Engineer", status: "Offer" }
+]
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div>
+      <h1>Job Tracker</h1>
+
+      {jobs.map((job) => (
+        <JobCard
+          key={job.id}
+          company={job.company}
+          role={job.role}
+          status={job.status}
+        />
+      ))}
+
+    </div>
   )
 }
 
